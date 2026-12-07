@@ -70,6 +70,10 @@ h1 {
   color: var(--color-blue-primary);
 }
 
+.credit a + a {
+  margin-inline-start: 0.4rem;
+}
+
 .controls {
   display: flex;
   flex-wrap: nowrap;
@@ -212,6 +216,26 @@ label {
   padding: 0.2rem 0.4rem;
   font-size: 0.85rem;
   box-sizing: border-box;
+}
+
+.lucky-stat {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.lucky-stat strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.extra-drop-stat {
+  padding: 2px;
+  border: 1px solid var(--color-gold);
+  border-radius: 4px;
+  background: var(--color-gold-bg);
+  color: var(--color-gold-text);
 }
 
 .lucky-box[readonly] {

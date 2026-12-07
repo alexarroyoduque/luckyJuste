@@ -1,0 +1,75 @@
+=== luckyJuste generic trace: no multiplier assumptions ===
+Breakpoint 1 at 0x87ffe80
+Breakpoint 2 at 0x87ffe98
+Breakpoint 3 at 0x87ffe9a
+Breakpoint 4 at 0x8031464
+Breakpoint 5 at 0x803146a
+Breakpoint 6 at 0x87fff00
+Breakpoint 7 at 0x87fff18
+Breakpoint 8 at 0x87fff1a
+Breakpoint 9 at 0x80314ae
+Breakpoint 10 at 0x80314b8
+Capture active. Ctrl+C to stop; set logging enabled off to close log.
+[rare-entry] level=1 lck=25 base=8 roll=470
+[rare-before] bonus=0 base=8 roll=470
+[rare-after] threshold=8 roll=470
+[rare-plain] final=8 roll=470
+[normal-entry] level=1 lck=25 base=16 roll=474
+[normal-before] bonus=0 base=16 roll=474
+[normal-after] threshold=16 roll=474
+[normal-plain] final=16 roll=474
+[rare-entry] level=1 lck=25 base=8 roll=581
+[rare-before] bonus=0 base=8 roll=581
+[rare-after] threshold=8 roll=581
+[rare-plain] final=8 roll=581
+[normal-entry] level=1 lck=25 base=16 roll=744
+[normal-before] bonus=0 base=16 roll=744
+[normal-after] threshold=16 roll=744
+[normal-plain] final=16 roll=744
+[rare-entry] level=1 lck=25 base=8 roll=830
+[rare-before] bonus=0 base=8 roll=830
+[rare-after] threshold=8 roll=830
+[rare-plain] final=8 roll=830
+[normal-entry] level=1 lck=25 base=16 roll=593
+[normal-before] bonus=0 base=16 roll=593
+[normal-after] threshold=16 roll=593
+[normal-plain] final=16 roll=593
+[rare-entry] level=1 lck=25 base=8 roll=537
+[rare-before] bonus=0 base=8 roll=537
+[rare-after] threshold=8 roll=537
+[rare-special] final=24 pre_special=8 delta=16 roll=537
+[normal-entry] level=1 lck=25 base=16 roll=250
+[normal-before] bonus=0 base=16 roll=250
+[normal-after] threshold=16 roll=250
+[normal-special] final=48 pre_special=16 delta=32 roll=250
+[rare-entry] level=1 lck=25 base=8 roll=882
+[rare-before] bonus=0 base=8 roll=882
+[rare-after] threshold=8 roll=882
+[rare-special] final=24 pre_special=8 delta=16 roll=882
+[normal-entry] level=1 lck=25 base=16 roll=479
+[normal-before] bonus=0 base=16 roll=479
+[normal-after] threshold=16 roll=479
+[normal-special] final=48 pre_special=16 delta=32 roll=479
+[rare-entry] level=1 lck=35 base=8 roll=522
+[rare-before] bonus=5 base=8 roll=522
+[rare-after] threshold=13 roll=522
+[rare-plain] final=13 roll=522
+[normal-entry] level=1 lck=35 base=16 roll=530
+[normal-before] bonus=10 base=16 roll=530
+[normal-after] threshold=26 roll=530
+[normal-plain] final=26 roll=530
+[rare-entry] level=1 lck=35 base=8 roll=543
+[rare-before] bonus=5 base=8 roll=543
+[rare-after] threshold=13 roll=543
+[rare-special] final=29 pre_special=13 delta=16 roll=543
+[normal-entry] level=1 lck=35 base=16 roll=299
+[normal-before] bonus=10 base=16 roll=299
+[normal-after] threshold=26 roll=299
+[normal-special] final=58 pre_special=26 delta=32 roll=299
+
+Program received signal SIGINT, Interrupt.
+0x03003bb4 in ?? ()
+Quit
+Quit
+Detaching from pid Remote target
+Remote communication error.  Target disconnected: error while writing: Broken pipe.

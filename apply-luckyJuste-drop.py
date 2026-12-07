@@ -1,7 +1,7 @@
 from pathlib import Path
 
-# luckyJuste drop patch with equipment LCK ratio x0.50. Apply ONLY to a clean USA ROM.
-version = "1.0.0"
+# luckyJuste drop patch with equipment LCK ratios: rare x0.50, normal x1.00. Apply ONLY to a clean USA ROM.
+version = "1.1.0"
 original_rom = "rom-harmony-usa.gba"
 patched_rom = f"rom-harmony-usa-luckyJuste-drop-{version}.gba"
 
@@ -12,7 +12,7 @@ DROP1_STUB = 0x7FFF00
 STUB_SIZE = 0x48
 
 # Assembled for ARM7TDMI Thumb; first 0x30 bytes are code.
-# Logic: r6 += floor(max(0, total_lck - level - 24) / 2).
+# Rare logic: r6 += floor(max(0, total_lck - level - 24) / 2).
 # Then call the original equipped-item check (0x080296DC), and jump
 # to the EXISTING equipped or unequipped branch, without rewriting it.
 CODE = bytes.fromhex(
@@ -21,6 +21,11 @@ CODE = bytes.fromhex(
     "05 4B 18 47 00 28 01 D0 05 48 00 47 05 48 00 47"
 )
 assert len(CODE) == 0x30
+# Normal drop: replace lsrs r1,r1,#1 with a THUMB nop.
+# Preserve every subsequent instruction and literal address.
+assert CODE[0x10:0x12] == bytes.fromhex("49 08")
+CODE_NORMAL = CODE[:0x10] + bytes.fromhex("C0 46") + CODE[0x12:]
+assert len(CODE_NORMAL) == len(CODE)
 
 
 def thumb(rom_offset):
@@ -51,7 +56,8 @@ def make_stub(offset, equipped_return, plain_return):
         equipped_return,        # +0x40 original equipped-item bonus branch
         plain_return,           # +0x44 original no-bonus comparison branch
     )
-    result = CODE + b"".join(w.to_bytes(4, "little") for w in words)
+    code = CODE_NORMAL if offset == DROP1_STUB else CODE
+    result = code + b"".join(w.to_bytes(4, "little") for w in words)
     assert len(result) == STUB_SIZE
     return result
 
@@ -74,7 +80,8 @@ def main():
         rom[hook:hook + 10] = entry(hook, offset)
     Path(patched_rom).write_bytes(rom)
     print(f"Created {patched_rom}")
-    print("Bonus = floor(max(0, LCK_total - level - 24) / 2)")
+    print("Rare bonus = floor(max(0, LCK_total - level - 24) / 2)")
+    print("Normal bonus = max(0, LCK_total - level - 24)")
     print("Original equipped-item checks and item stats unchanged")
 
 

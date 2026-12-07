@@ -2,7 +2,8 @@ import { LitElement, html, unsafeCSS } from 'lit';
 import drops from '../drops.json';
 import styles from './drops-app.css?inline';
 import {
-  DEFAULT_RATIO,
+  COMMON_RATIO,
+  RARE_RATIO,
   RARE_RING_COMMON_BONUS,
   RARE_RING_RARE_BONUS,
   hexToDecimal,
@@ -82,10 +83,13 @@ export class DropsApp extends LitElement {
         <h1>Drop Calculator - Harmony of Dissonance</h1>
         <span class="credit"
           >AlexArroyoDuque
-          <a href="https://www.patreon.com/cw/AlexArroyoDuque" target="_blank" rel="noopener"
-            >Patreon</a
-          ></span
-        >
+            <a href="https://github.com/alexarroyoduque/luckyJuste" target="_blank" rel="noopener">
+            GitHub
+            </a>
+            <a href="https://www.patreon.com/cw/AlexArroyoDuque" target="_blank" rel="noopener">
+            Patreon
+            </a>
+          </span>
       </div>
     `;
   }
@@ -116,14 +120,18 @@ export class DropsApp extends LitElement {
         <div class="lucky-juste-group">
           <span class="lucky-juste-title">luckyJuste</span>
           <button class="info-button" type="button" @click=${this.onInfoToggle}>SHOW INFO</button>
-          <label>
-            EXTRA_DROP
-            <input class="lucky-box" type="number" value=${extraDrop} readonly />
-          </label>
-          <label>
-            ratio
-            <input class="lucky-box ratio" type="number" value=${DEFAULT_RATIO} readonly />
-          </label>
+          <span class="lucky-stat extra-drop-stat">
+            EXTRA_DROP common <strong>${extraDrop.common}</strong>
+          </span>
+          <span class="lucky-stat extra-drop-stat">
+            EXTRA_DROP rare <strong>${extraDrop.rare}</strong>
+          </span>
+          <span class="lucky-stat">
+            Common ratio <strong>${COMMON_RATIO}</strong>
+          </span>
+          <span class="lucky-stat">
+            Rare ratio <strong>${RARE_RATIO}</strong>
+          </span>
           <label>
             EQUIPMENT_LUCK
             <input
@@ -157,7 +165,7 @@ export class DropsApp extends LitElement {
       <div class="info-panel">
         In Harmony of Dissonance, Luck only affects the chance of encountering the Rare Ghost enemy. Item drop chances are calculated out of 1024, and the only way to increase them is with the Rare Ring, which adds 32/1024 to the drop chance of common items and 16/1024 to that of rare items.
 
-        The patch does not modify the Rare Ring hidden bonus. With luckyJuste, all the extra Luck granted by equipped items increases the drop rate. Juste starts at level 1 with 25 Luck and gains one point of Luck per level up to level 89.
+        The patch does not modify the Rare Ring hidden bonus. With luckyJuste, all the extra Luck granted by equipped items increases the drop rate .(Juste's natural Luck stat is ignored to preserve the original essence of the game.) Juste starts at level 1 with 25 Luck and gains one point of Luck per level up to level 89.
       </div>
     `;
   }
@@ -215,8 +223,8 @@ export class DropsApp extends LitElement {
     const commonWithRing = commonDecimal === 0 ? 0 : commonDecimal + RARE_RING_COMMON_BONUS;
     const rareWithRing = rareDecimal === 0 ? 0 : rareDecimal + RARE_RING_RARE_BONUS;
     // Same rule applies to the luckyJuste EXTRA_DROP bonus
-    let commonWithExtraDrop = commonDecimal === 0 ? 0 : commonDecimal + extraDrop;
-    let rareWithExtraDrop = rareDecimal === 0 ? 0 : rareDecimal + extraDrop;
+    let commonWithExtraDrop = commonDecimal === 0 ? 0 : commonDecimal + extraDrop.common;
+    let rareWithExtraDrop = rareDecimal === 0 ? 0 : rareDecimal + extraDrop.rare;
     // Add Rare Ring bonus to luckyJuste if checkbox is active
     if (this.showRareRingInLuckyJuste) {
       commonWithExtraDrop = commonDecimal === 0 ? 0 : commonWithExtraDrop + RARE_RING_COMMON_BONUS;
@@ -293,7 +301,10 @@ export class DropsApp extends LitElement {
 
   render() {
     const query = this.filterText.trim().toLowerCase();
-    const extraDrop = Math.trunc(this.extraLuck * DEFAULT_RATIO);
+    const extraDrop = {
+      common: Math.trunc(this.extraLuck * COMMON_RATIO),
+      rare: Math.trunc(this.extraLuck * RARE_RATIO),
+    };
     const filteredDrops = drops
       .map((monster, id) => ({ monster, id }))
       .filter(({ monster }) => {

@@ -6,6 +6,12 @@ In the original *Castlevania: Harmony of Dissonance* (Game Boy Advance), LUCK ha
 
 [Drop calculator](https://harmony-of-dissonance-drop.web.app).
 
+**Why is Juste's base Luck ignored?**
+
+**The idea behind the patch is to stay true to the original game**. If the Luck Juste gains with each level affected drop rates and critical hit chances, its impact would have to be very small to avoid breaking the game. But even with a very low rate, it would still change the original experience, as item drops and critical hits would become more frequent with every level, making the game much easier overall.
+
+With luckyJuste's Luck system, Luck-based builds benefit from higher drop rates and critical hit chances at the expense of other stats. If you don't equip any Luck-boosting gear, the original gameplay experience remains intact.
+
 ## How to apply
 
 There are two patches, you can use one of them or both.
@@ -30,20 +36,41 @@ In the original game, enemy drop rates use fixed values. The Rare Ring is handle
 
 - Juste's natural Luck from leveling is excluded:
 - A random roll [0-1023] is compared against `DROP_BASE + EQUIPMENT_LUCKY`:
-- `EQUIPMENT_LUCKY = (LCK_ATTR - nivel - 24)*0,5`
+- `EQUIPMENT_LUCKY = (LCK_ATTR - nivel - 24)*ratio`
+  - Common ratio = `1`
+  - Rare ratio = `0.5`
 - If the random roll is lower than this threshold, the item drops.
 - The patch does **not** modify the Rare Ring hidden bonus.
 - The patch does **not** modify the Rare Ghost spawn routine, which depends on total Luck.
 
-#### Why is the multiplier set to 0.5?
+He ajustado la redacción para que suene natural en inglés y sea coherente con la terminología de un README de videojuegos. También he utilizado *Item* en lugar de *Object*.
 
-For example, consider an item with a base drop threshold of 64, corresponding to a 6.25% drop chance. The game generates a random number between 0 and 1023. If the result is lower than 64, the item drops.
+#### Why is the multiplier set to 1 for common drops and 0.5 for rare drops?
 
-With the Rare Ring equipped, the threshold increases to 96, raising the drop chance to 9.375% (+3.125%).
+The idea behind the patch is to stay true to the original game. The Rare Ring increases common drop rates by 32 and rare drop rates by 16. Based on these values, luckyJuste follows the same ratio, using a multiplier of 1 for common drops and 0.5 for rare drops.
 
-The 0.5 multiplier was chosen to make equipment-based Luck meaningful while preserving the value of the Rare Ring. For example, 32 points of equipment Luck increase the threshold by 16, raising the drop chance from 6.25% to 7.8125%.
+| Item | Original Common Rate | Original Common Rate + Rare Ring |
+| --- | --- | --- |
+| Potion | 16 = 16/1024 = 1.56% | 48 (16+32) = 48/1024 = 4.69% |
 
-This **provides a balanced progression**: equipment Luck improves drop rates without making the Rare Ring obsolete. Both bonuses also stack.
+| Item | Original Rare Rate | Original Rare Rate + Rare Ring |
+| --- | --- | --- |
+| Battle Armor | 8 = 8/1024 = 0.78% | 24 (8+16) = 24/1024 = 2.34% |
+
+Now let's imagine Juste equips a Lucky Ring (+20 Luck) and a Lucky Charm (+10 Luck), giving him a total equipment bonus of +30 Luck.
+
+| Item | Original Common Rate | luckyJuste (+30 Luck) |
+| --- | --- | --- |
+| Potion | 16 = 16/1024 = 1.56% | 46 (16+30) = 46/1024 = 4.49% |
+
+| Item | Original Rare Rate | luckyJuste (+30 Luck) |
+| --- | --- | --- |
+| Battle Armor | 8 = 8/1024 = 0.78% | 23 (8+15) = 23/1024 = 2.25% |
+
+This **provides a balanced progression** by mirroring the effect of the Rare Ring, maintaining the same 1:0.5 ratio between common and rare drops.
+
+The Rare Ring works exactly as it does in the original game and its effect stacks with the Luck bonus provided by equipment in luckyJuste.
+
 
 ## luckyJuste-critical
 
