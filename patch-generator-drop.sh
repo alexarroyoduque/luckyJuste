@@ -26,7 +26,7 @@
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Version
-VERSION="1.0.0"
+VERSION="1.1.0"
 
 # Source ROMs
 ROM_ORIGINAL_USA="$SCRIPT_DIR/rom-harmony-usa.gba"
